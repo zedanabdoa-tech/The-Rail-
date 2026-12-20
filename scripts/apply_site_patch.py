@@ -100,5 +100,59 @@ if "TryOnWidget" in s or "wearoKey" in s:
     raise SystemExit("Old widget/API-key prompt remains; refusing to write.")
 if len(__import__("re").findall(r'class="g[ "]', s)) != 8:
     raise SystemExit("Shirt count check failed; refusing to write.")
+
+# Egyptian Arabic is the default site language. Preserve club names, products, images and animation.
+translations = [
+    ('<html lang="en">', '<html lang="ar-EG" dir="rtl">'),
+    ('<title>The Rail — football shirts</title>', '<title>The Rail — تيشيرتات كورة</title>'),
+    ('<meta name="description" content="Eight football shirts on a rail. Browse the rail and each shirt turns to face you.">', '<meta name="description" content="اختار تيشيرتك المفضل وجرّبه على صورتك مع The Rail.">'),
+    ('<header><b>The Rail</b><span>8 shirts</span></header>', '<header><b>The Rail</b><span>٨ تيشيرتات</span></header>'),
+    ('aria-label="Shirts on the rail. Use left and right arrow keys to browse."', 'aria-label="تيشيرتات على الحامل. استخدم الأسهم للتنقل."'),
+    ('Shop the collection', 'تسوّق المجموعة'),
+    ('Try your photo', 'جرّب التيشيرت على صورتك'),
+    ('aria-label="Previous shirt"', 'aria-label="التيشيرت اللي قبله"'),
+    ('aria-label="Next shirt"', 'aria-label="التيشيرت اللي بعده"'),
+    ('Move across the rail to turn a shirt · click it to see the back', 'حرّك على الحامل عشان تلف التيشيرت · دوس عليه عشان تشوف ضهره'),
+    ('Swipe to browse · tap the shirt to see the back', 'اسحب عشان تتصفح · دوس على التيشيرت عشان تشوف ضهره'),
+    ('aria-label="Close"', 'aria-label="إغلاق"'),
+    ('THE RAIL · VIRTUAL FITTING', 'THE RAIL · تجربة التيشيرت'),
+    ('See it on you.', 'شوفه عليك'),
+    ("Upload a full-body photo. We'll put the selected shirt on you.", 'ارفع صورة واضحة ليك، وهنجرّب عليها التيشيرت اللي اخترته.'),
+    ('Upload my photo', 'ارفع صورتي'),
+    ('For the best result, stand alone and keep your full body visible.', 'عشان النتيجة تطلع أحسن، خليك لوحدك وخلي جسمك كله ظاهر في الصورة.'),
+    ('Your uploaded photo', 'صورتك اللي رفعتها'),
+    ('Generate my look', 'ورّيني اللوك'),
+    ('Your photo is processed to create the try-on.', 'هنستخدم صورتك عشان نعمل تجربة التيشيرت.'),
+    ('Your virtual try-on result', 'نتيجة تجربة التيشيرت'),
+    ('Please choose a JPG, PNG or WEBP photo.', 'اختار صورة بصيغة JPG أو PNG أو WEBP.'),
+    ('Please choose a photo smaller than 15 MB.', 'اختار صورة حجمها أقل من 15 ميجابايت.'),
+    ('Preparing your photo…', 'بنجهّز صورتك…'),
+    ('Your photo is ready. Generate your look when you are ready.', 'صورتك جاهزة. دوس «ورّيني اللوك» لما تكون جاهز.'),
+    ('Could not open this photo. Please choose another image.', 'مش قادرين نفتح الصورة دي. جرّب صورة تانية.'),
+    ('Could not read this photo.', 'مش قادرين نقرأ الصورة دي. جرّب صورة تانية.'),
+    ('Creating your look… This may take a minute or two.', 'بنجهّز اللوك بتاعك… الموضوع ممكن ياخد دقيقة أو دقيقتين.'),
+    ('Please select a shirt first.', 'اختار تيشيرت الأول.'),
+    ('Try-on failed. Please try again.', 'التجربة ماكملتش. جرّب تاني.'),
+    ('Your new look is ready.', 'اللوك بتاعك جاهز!'),
+    ('The result was created, but its image could not be displayed.', 'النتيجة اتعملت، بس الصورة مش ظاهرة.'),
+    ('Something went wrong. Please try again.', 'حصلت مشكلة. جرّب تاني.')
+]
+for old, new in translations:
+    if old not in s:
+        raise SystemExit("Expected language text not found: " + old)
+    s = s.replace(old, new, 1)
+
+style_end = '</style>'
+if style_end not in s:
+    raise SystemExit("Style end marker not found")
+s = s.replace(style_end, """
+html[lang="ar-EG"] body{font-family:Tahoma,Arial,sans-serif}
+html[lang="ar-EG"] header{letter-spacing:0;text-transform:none}
+html[lang="ar-EG"] .league,html[lang="ar-EG"] .cta,html[lang="ar-EG"] .tryon-trigger,
+html[lang="ar-EG"] .tryon-eyebrow,html[lang="ar-EG"] .tryon-upload,html[lang="ar-EG"] .tryon-generate{letter-spacing:0;text-transform:none}
+html[lang="ar-EG"] .name{font-family:Tahoma,Arial,sans-serif;font-style:normal}
+html[lang="ar-EG"] .tryon-panel{direction:rtl}
+""" + style_end, 1)
+
 p.write_text(s, encoding="utf-8")
 print("Patched index.html safely; 8 shirt elements and animation retained.")
