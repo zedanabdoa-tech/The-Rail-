@@ -25,9 +25,9 @@ main{flex:1;display:flex;flex-direction:column;justify-content:center;padding-bo
 .stage{position:relative;height:calc(var(--gw) * var(--fh) / var(--fw) + 34px);overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;outline:none;flex:none;-webkit-tap-highlight-color:transparent}
 .stage.drag{cursor:grabbing}
 .stage:focus-visible .bar{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}
-.bar{position:absolute;left:4%;right:4%;top:9px;height:7px;border-radius:4px;background:linear-gradient(#f4f3f0,#b9b7b1 38%,#77756f 70%,#a3a19b);box-shadow:0 5px 8px -3px rgba(20,16,8,.28)}
-.bar:before,.bar:after{content:"";position:absolute;top:-6px;width:9px;height:19px;border-radius:3px;background:linear-gradient(90deg,#8d8b85,#e4e3df 45%,#7d7b75)}
-.bar:before{left:-4px}.bar:after{right:-4px}
+.bar{position:absolute;left:18px;right:18px;top:9px;height:11px;border:1px solid rgba(64,64,59,.65);border-radius:9px;background:linear-gradient(180deg,#fff 0%,#deded8 14%,#a7a7a0 31%,#5f605a 53%,#92938c 70%,#f7f6f1 100%);box-shadow:0 2px 2px rgba(255,255,255,.9) inset,0 4px 5px rgba(0,0,0,.28),0 8px 12px -7px rgba(0,0,0,.4);z-index:1}
+.bar:before,.bar:after{content:"";position:absolute;top:-7px;width:12px;height:38px;border:1px solid #777870;border-radius:5px;background:linear-gradient(90deg,#4f504a 0%,#999a92 22%,#f4f4ee 48%,#85867e 74%,#484943 100%);box-shadow:0 2px 5px rgba(0,0,0,.3);z-index:-1}
+.bar:before{left:-12px}.bar:after{right:-12px}
 .g{position:absolute;left:50%;top:10px;width:var(--gw);aspect-ratio:435/520;margin-left:calc(var(--gw) / -2);transform-origin:50% 0;transform:translate3d(calc(var(--x) * var(--gw)),0,0) scale(var(--s)) rotate(var(--r));filter:brightness(var(--b)) drop-shadow(-5px 4px 7px rgba(20,16,8,.26));will-change:transform;pointer-events:none;contain:layout style}
 .g img,.g canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
 .g canvas,.g .fr{visibility:hidden}
@@ -54,17 +54,23 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset
 
 .tryon-trigger{display:inline-flex;align-items:center;justify-content:center;gap:9px;height:44px;margin:10px 0 0;padding:0 22px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);font:inherit;font-size:11px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
 .tryon-trigger:hover{border-color:var(--ink)}
-.tryon-modal{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(15,14,12,.72)}
+.tryon-modal{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(13,13,12,.78);backdrop-filter:blur(5px)}
 .tryon-modal.open{display:flex}
-.tryon-panel{position:relative;width:min(100%,440px);max-height:90vh;overflow:auto;background:var(--bg);color:var(--ink);padding:26px;border-radius:18px;text-align:center;box-shadow:0 20px 70px #0005}
-.tryon-panel h2{font:italic 30px var(--serif);font-weight:400;margin:4px 0 8px}
-.tryon-panel p{font-size:13px;color:var(--mute);line-height:1.55;margin:0 0 16px}
-.tryon-close{position:absolute;right:14px;top:12px;border:0;background:none;font-size:26px;cursor:pointer;color:var(--ink)}
-.tryon-pick{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:11px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
-.tryon-preview{display:none;width:100%;max-height:48vh;object-fit:contain;margin:18px auto 0;border:1px solid var(--line);border-radius:12px;background:#fff}
-.tryon-remove{display:none;margin:12px auto 0;border:0;background:none;text-decoration:underline;color:var(--mute);cursor:pointer;font:inherit;font-size:12px}
-.tryon-note{font-size:11px!important;margin-top:14px!important}
-@media(max-width:480px){.tryon-panel{padding:24px 18px}}
+.tryon-panel{position:relative;width:min(100%,460px);max-height:92vh;overflow:auto;background:#f5f2ec;color:#17160f;padding:34px 28px 26px;border:1px solid rgba(255,255,255,.65);border-radius:3px;text-align:center;box-shadow:0 24px 80px #0007}
+.tryon-panel h2{font:italic 36px var(--serif);font-weight:400;margin:5px 0 9px}
+.tryon-eyebrow{font-size:9px!important;letter-spacing:.24em;text-transform:uppercase;color:#827d72!important;margin:0 0 8px!important}
+.tryon-intro{font-size:13px;color:#777267;line-height:1.6;margin:0 0 24px}
+.tryon-close{position:absolute;right:15px;top:10px;border:0;background:none;font-size:28px;cursor:pointer;color:#777267}
+.tryon-upload,.tryon-generate{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;padding:0 20px;border:1px solid #17160f;background:#17160f;color:#f5f2ec;font-size:11px;font-weight:650;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.tryon-upload span{font-size:20px;font-weight:300}
+.tryon-upload:active,.tryon-generate:active{transform:translateY(1px)}
+.tryon-generate{margin-top:13px;background:transparent;color:#17160f}
+.tryon-generate:disabled{opacity:.38;cursor:not-allowed}
+.tryon-guidance{font-size:11px!important;color:#898477!important;line-height:1.5;margin:13px 0 0!important}
+.tryon-preview,.tryon-result{display:none;width:100%;max-height:40vh;object-fit:contain;margin:18px auto 0;border:1px solid #ded9cf;background:#fff}
+.tryon-note{font-size:11px!important;color:#777267!important;line-height:1.5;margin:14px 0 0!important}
+.tryon-result{max-height:58vh}
+@media(max-width:480px){.tryon-panel{padding:32px 18px 22px}.tryon-panel h2{font-size:32px}}
 
 </style>
 </head>
@@ -98,17 +104,19 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset
 
 <img id="tryonProductImage" data-product-image alt="Selected shirt for virtual try-on" style="position:fixed;left:-10000px;top:0;width:435px;height:520px;opacity:0;pointer-events:none" />
 <div class="tryon-modal" id="tryonModal" role="dialog" aria-modal="true" aria-labelledby="tryonTitle">
-  <div class="tryon-panel">
-    <button class="tryon-close" id="tryonClose" type="button" aria-label="Close">×</button>
-    <h2 id="tryonTitle">AI Virtual Try-On</h2>
-    <p>Connect your Wearo account to enable real AI try-on. Your API key stays in this browser tab and is not saved by this page.</p>
-    <label for="wearoKey" style="display:block;text-align:left;font-size:12px;margin:16px 0 6px">Wearo API key</label>
-    <input id="wearoKey" type="password" autocomplete="off" placeholder="wearo_…" style="box-sizing:border-box;width:100%;height:46px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font:inherit">
-    <button class="tryon-pick" id="wearoConnect" type="button" style="border:0;margin-top:14px">Connect AI try-on</button>
-    <p class="tryon-note" id="wearoStatus" aria-live="polite">First, create a free Wearo account and copy your API key from its dashboard. 10 free credits are currently offered to new API accounts.</p>
-    <p class="tryon-note">When connected, press “Try your photo” again. Wearo will ask for your photo and generate the try-on image.</p>
-  </div>
-</div>
+<div class="tryon-panel">
+<button class="tryon-close" id="tryonClose" type="button" aria-label="Close">×</button>
+<p class="tryon-eyebrow">THE RAIL · VIRTUAL FITTING</p>
+<h2 id="tryonTitle">See it on you.</h2>
+<p class="tryon-intro">Upload a full-body photo. We'll put the selected shirt on you.</p>
+<label class="tryon-upload" for="tryonPhoto"><span aria-hidden="true">↑</span> Upload my photo</label>
+<input id="tryonPhoto" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+<p class="tryon-guidance">For the best result, stand alone and keep your full body visible.</p>
+<img id="tryonUserPreview" class="tryon-preview" alt="Your uploaded photo">
+<button class="tryon-generate" id="wearoGenerate" type="button" disabled>Generate my look</button>
+<p class="tryon-note" id="wearoStatus" aria-live="polite">Your photo is processed to create the try-on.</p>
+<img id="tryonResult" class="tryon-result" alt="Your virtual try-on result">
+</div></div>
 <script type="application/json" id="manifest">{"frameWidth": 435, "frameHeight": 520, "start": 3, "sg": 0.15, "pg": 0.4, "sc": 0.93, "dim": 0.9, "items": [{"id": "barcelona", "name": "Barcelona Home", "league": "La Liga", "frames": 30, "rest": 11, "tilt": -0.3}, {"id": "man-city", "name": "Manchester City Home", "league": "Premier League", "frames": 30, "rest": 12, "tilt": 0.25}, {"id": "liverpool", "name": "Liverpool Home", "league": "Premier League", "frames": 30, "rest": 12, "tilt": -0.15}, {"id": "real-madrid", "name": "Real Madrid Home", "league": "La Liga", "frames": 30, "rest": 12, "tilt": 0.2}, {"id": "psg", "name": "Paris Saint-Germain Home", "league": "Ligue 1", "frames": 30, "rest": 11, "tilt": -0.25}, {"id": "arsenal", "name": "Arsenal Home", "league": "Premier League", "frames": 30, "rest": 12, "tilt": 0.3}, {"id": "man-united", "name": "Manchester United Home", "league": "Premier League", "frames": 30, "rest": 11, "tilt": -0.2}, {"id": "bayern", "name": "Bayern Munich Home", "league": "Bundesliga", "frames": 30, "rest": 12, "tilt": 0.15}]}</script>
 <script>
 (function(){
@@ -335,66 +343,24 @@ if(document.readyState==='complete')afterPaint();else window.addEventListener('l
 
 <script>
 (function(){
-  'use strict';
-  const modal=document.getElementById('tryonModal');
-  const open=document.getElementById('tryonOpen');
-  const close=document.getElementById('tryonClose');
-  const keyInput=document.getElementById('wearoKey');
-  const connect=document.getElementById('wearoConnect');
-  const status=document.getElementById('wearoStatus');
-  const productImage=document.getElementById('tryonProductImage');
-  let connected=false, loading=false;
-  function hide(){modal.classList.remove('open');}
-  function syncProduct(){
-    const active=document.querySelector('.g[aria-current="true"] img.rs') || document.querySelector('.g img.rs');
-    if(active && active.src) productImage.src=active.src;
-  }
-  syncProduct();
-  const stage=document.getElementById('stage');
-  if(stage && window.MutationObserver){
-    new MutationObserver(syncProduct).observe(stage,{subtree:true,attributes:true,attributeFilter:['aria-current']});
-  }
-  open.addEventListener('click',function(e){
-    syncProduct();
-    if(!connected){e.preventDefault();e.stopImmediatePropagation();modal.classList.add('open');}
-  },true);
-  close.addEventListener('click',hide);
-  modal.addEventListener('click',e=>{if(e.target===modal)hide();});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape')hide();});
-  connect.addEventListener('click',function(){
-    const apiKey=keyInput.value.trim();
-    if(!apiKey){status.textContent='Paste your Wearo API key first.';return;}
-    if(loading)return;
-    loading=true;connect.disabled=true;status.textContent='Connecting to Wearo…';
-    function init(){
-      try{
-        if(!window.TryOnWidget){throw new Error('The Wearo widget did not load. Check your internet connection and try again.');}
-        syncProduct();
-        window.TryOnWidget.init({
-          apiKey:apiKey,
-          productSelector:'#tryonProductImage',
-          triggerSelector:'#tryonOpen',
-          triggerText:'Try it on me',
-          locale:'en',
-          brandColor:'#171717'
-        });
-        connected=true;
-        keyInput.value='';
-        status.textContent='Connected. Close this window, then press “Try it on me” to start your first AI try-on.';
-        connect.textContent='Connected';
-        hide();
-      }catch(err){status.textContent=err.message || 'Could not connect. Check the API key and try again.';connect.disabled=false;loading=false;}
-    }
-    if(window.TryOnWidget){init();return;}
-    const old=document.querySelector('script[data-wearo-widget]');
-    if(old){old.addEventListener('load',init,{once:true});old.addEventListener('error',()=>{status.textContent='Could not load Wearo. Check your internet connection.';connect.disabled=false;loading=false;},{once:true});return;}
-    const script=document.createElement('script');
-    script.src='https://wearo.io/widget/tryon-widget.js';script.async=true;script.dataset.wearoWidget='true';
-    script.onload=init;
-    script.onerror=function(){status.textContent='Could not load Wearo. Check your internet connection.';connect.disabled=false;loading=false;};
-    document.body.appendChild(script);
-  });
+'use strict';
+const modal=document.getElementById('tryonModal'),open=document.getElementById('tryonOpen'),close=document.getElementById('tryonClose');
+const photoInput=document.getElementById('tryonPhoto'),preview=document.getElementById('tryonUserPreview'),result=document.getElementById('tryonResult');
+const generate=document.getElementById('wearoGenerate'),status=document.getElementById('wearoStatus'),productImage=document.getElementById('tryonProductImage');
+let userPhotoData='',busy=false;
+function hide(){modal.classList.remove('open');}
+function syncProduct(){const active=document.querySelector('.g[aria-current="true"] img.rs')||document.querySelector('.g img.rs');if(active&&active.src)productImage.src=active.src;}
+function resizePhoto(file){return new Promise(function(resolve,reject){const url=URL.createObjectURL(file),img=new Image();img.onload=function(){const max=1100,scale=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight)),canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(img.naturalWidth*scale));canvas.height=Math.max(1,Math.round(img.naturalHeight*scale));const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);URL.revokeObjectURL(url);resolve(canvas.toDataURL('image/jpeg',0.74));};img.onerror=function(){URL.revokeObjectURL(url);reject(new Error('Could not open this photo. Please choose another image.'));};img.src=url;});}
+syncProduct();
+const stage=document.getElementById('stage');
+if(stage&&window.MutationObserver)new MutationObserver(syncProduct).observe(stage,{subtree:true,attributes:true,attributeFilter:['aria-current']});
+open.addEventListener('click',function(){syncProduct();modal.classList.add('open');});
+close.addEventListener('click',hide);
+modal.addEventListener('click',function(e){if(e.target===modal)hide();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')hide();});
+photoInput.addEventListener('change',async function(){const file=photoInput.files&&photoInput.files[0];if(!file)return;if(!/^image\/(jpeg|png|webp)$/.test(file.type)){status.textContent='Please choose a JPG, PNG or WEBP photo.';return;}if(file.size>15*1024*1024){status.textContent='Please choose a photo smaller than 15 MB.';return;}generate.disabled=true;status.textContent='Preparing your photo…';try{userPhotoData=await resizePhoto(file);preview.src=userPhotoData;preview.style.display='block';result.style.display='none';generate.disabled=false;status.textContent='Your photo is ready. Generate your look when you are ready.';}catch(err){userPhotoData='';status.textContent=err.message||'Could not read this photo.';}});
+generate.addEventListener('click',async function(){if(busy||!userPhotoData)return;syncProduct();if(!productImage.src){status.textContent='Please select a shirt first.';return;}busy=true;generate.disabled=true;status.textContent='Creating your look… This may take a minute or two.';result.style.display='none';try{const response=await fetch('/api/tryon',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({userPhoto:userPhotoData,productImage:productImage.src,clothingType:'T-shirt'})});const data=await response.json().catch(function(){return {};});if(!response.ok||!data.success||!data.resultUrl)throw new Error(data.error||data.message||'Try-on failed. Please try again.');result.onload=function(){status.textContent='Your new look is ready.';};result.onerror=function(){status.textContent='The result was created, but its image could not be displayed.';};result.src=data.resultUrl;result.style.display='block';}catch(err){status.textContent=err.message||'Something went wrong. Please try again.';}finally{busy=false;generate.disabled=!userPhotoData;}});
 })();
-</script>
+</script>>
 </body>
 </html>
